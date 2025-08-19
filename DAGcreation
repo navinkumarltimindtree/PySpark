@@ -1,0 +1,18 @@
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.appName("ArchitectureDemo").getOrCreate()
+
+data = [("A", "North", 200),
+        ("B", "South", 300),
+        ("A", "North", 150),
+        ("C", "East", 400)]
+
+columns = ["product", "region", "amount"]
+
+df = spark.createDataFrame(data, columns)
+
+# Transformation (DAG creation)
+result = df.groupBy("region").sum("amount")
+
+# Action (execution)
+result.show()
